@@ -1,0 +1,133 @@
+
+Fake_News_Detection_Report .html
+100%
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fake News Detection — Personal Project Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7fb;--surface:#fff;--subtle:#f8fafd;--ink:#0f172a;--text:#334155;--muted:#64748b;--line:#e2e8f0;--blue:#2563eb;--blue50:#eff6ff;--blue100:#dbeafe;--teal:#0d9488;--green:#059669;--green50:#ecfdf5;--amber:#d97706;--amber50:#fffbeb;--shadow:0 4px 12px -2px rgba(15,23,42,.05);--hero-shadow:0 22px 44px -12px rgba(15,23,42,.32)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#38bdf8,#2563eb,#10b981);z-index:100}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1080px;margin:auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+.brand-icon{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;display:grid;place-items:center;font-size:18px}
+.links{display:flex;gap:4px;overflow-x:auto}.links a{font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;padding:7px 9px;border-radius:8px;white-space:nowrap}.links a:hover{background:var(--blue50);color:var(--blue)}
+.print{border:0;border-radius:9px;background:var(--ink);color:#fff;padding:9px 13px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}.print:hover{background:var(--blue)}
+.wrap{max-width:1080px;margin:auto;padding:32px 24px 70px}
+.hero{padding:44px 46px;border-radius:22px;color:#fff;margin-bottom:24px;background:radial-gradient(circle at 88% 18%,rgba(45,212,191,.22),transparent 45%),radial-gradient(circle at 14% 85%,rgba(59,130,246,.28),transparent 50%),linear-gradient(135deg,#0f172a,#1e3a8a);box-shadow:var(--hero-shadow)}
+.kickers{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.kicker{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:5px 11px;border:1px solid rgba(255,255,255,.2);border-radius:99px;background:rgba(255,255,255,.12);color:#e0f2fe}
+.hero h1{font-size:clamp(26px,3.5vw,36px);line-height:1.2;letter-spacing:-.025em;margin-bottom:12px;color:white}.lead{font-size:15px;color:#e2e8f0;max-width:760px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16)}.meta-item{padding:11px 14px;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:rgba(255,255,255,.08)}.meta-label{display:block;color:#93c5fd;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.07em}.meta-value{font-size:13px;font-weight:600;color:#fff}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-bottom:26px}.metric{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:var(--shadow)}.metric:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent,var(--blue))}.metric-label{font-size:11px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.05em}.metric-value{font:800 23px "Plus Jakarta Sans";color:var(--ink);margin-top:7px}.metric-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 34px;margin-bottom:23px;box-shadow:var(--shadow);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-bottom:15px;margin-bottom:19px;border-bottom:1px solid var(--line)}.sec-title{display:flex;align-items:center;gap:11px}.num{width:31px;height:31px;display:grid;place-items:center;border-radius:9px;background:var(--blue50);border:1px solid var(--blue100);color:var(--blue);font-size:12px;font-weight:800}.sec-head h2{font-size:19px;color:var(--ink);letter-spacing:-.015em}.tag{font-size:11px;color:var(--muted);font-weight:600;background:var(--subtle);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+p{font-size:14px;color:var(--text);margin:0 0 14px}.section ul,.section ol{padding-left:22px;margin:10px 0 12px}.section li{font-size:13.5px;color:var(--text);padding-left:4px;margin:8px 0}.section li::marker{color:var(--blue);font-weight:800}strong{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:15px}.info-card{background:var(--subtle);border:1px solid var(--line);border-radius:13px;padding:18px}.info-icon{width:35px;height:35px;border-radius:10px;background:var(--blue50);color:var(--blue);display:grid;place-items:center;font-size:17px;margin-bottom:11px}.info-card h3{font-size:14px;color:var(--ink);margin-bottom:5px}.info-card p{font-size:12.5px;color:var(--muted);margin:0}
+.steps{display:grid;gap:10px;margin-top:10px}.step{display:flex;gap:13px;align-items:flex-start;background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:13px 15px}.step-no{flex:0 0 27px;height:27px;border-radius:8px;background:var(--blue50);color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:800}.step p{margin:1px 0 0;font-size:13px}
+.note{background:var(--amber50);border:1px solid #fde68a;border-left:4px solid var(--amber);border-radius:11px;padding:16px 18px;margin-top:16px;color:#854d0e;font-size:13px}.note strong{color:#92400e}
+.tech{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{background:var(--blue50);border:1px solid var(--blue100);color:#1d4ed8;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:700}
+.footer{text-align:center;border-top:1px solid var(--line);padding-top:22px;margin-top:28px;color:var(--muted);font-size:12px}
+@media(max-width:780px){.links{display:none}.hero{padding:32px 24px}.section{padding:24px 20px}.wrap{padding:22px 14px 50px}}
+@media(max-width:480px){.nav-inner{padding:0 12px}.brand{font-size:12px}.print{padding:8px 10px}.meta{grid-template-columns:1fr}.sec-head h2{font-size:16px}}
+@media print{nav,.progress,.print{display:none!important}body{background:#fff}.wrap{padding:0;max-width:100%}.hero,.section,.metric{box-shadow:none;break-inside:avoid}.hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}.section{margin-bottom:14px}.links{display:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<nav><div class="nav-inner">
+<a class="brand" href="#top"><span class="brand-icon">✓</span> Fake News Detection Report</a>
+<div class="links"><a href="#overview">Overview</a><a href="#aim">Objectives</a><a href="#method">Methodology</a><a href="#tools">Technologies</a><a href="#evaluation">Evaluation</a><a href="#conclusion">Conclusion</a></div>
+<button class="print" onclick="window.print()">Print / Save PDF</button>
+</div></nav>
+<main class="wrap" id="top">
+<header class="hero">
+<div class="kickers"><span class="kicker">Personal Project Report</span><span class="kicker">Machine Learning &amp; NLP</span></div>
+<h1>Fake News Detection Using Machine Learning</h1>
+<p class="lead">A concise project report describing how Natural Language Processing and supervised machine learning can be used to classify news text as likely fake or real.</p>
+<div class="meta">
+<div class="meta-item"><span class="meta-label">Prepared by</span><span class="meta-value">RAHUL MEGAVATH</span></div>
+<div class="meta-item"><span class="meta-label">Student ID</span><span class="meta-value">2879332</span></div>
+<div class="meta-item"><span class="meta-label">Project Area</span><span class="meta-value">Text Classification</span></div>
+<div class="meta-item"><span class="meta-label">Core Approach</span><span class="meta-value">TF-IDF &amp; Logistic Regression</span></div>
+</div>
+</header>
+<div class="metrics">
+<div class="metric" style="--accent:#2563eb"><div class="metric-label">Main Technology</div><div class="metric-value">Python</div><div class="metric-sub">Programming and model development</div></div>
+<div class="metric" style="--accent:#0d9488"><div class="metric-label">NLP Method</div><div class="metric-value">TF-IDF</div><div class="metric-sub">Converts text into numerical features</div></div>
+<div class="metric" style="--accent:#059669"><div class="metric-label">Classifier</div><div class="metric-value">Logistic Regression</div><div class="metric-sub">Supervised machine-learning model</div></div>
+<div class="metric" style="--accent:#d97706"><div class="metric-label">Output</div><div class="metric-value">Fake / Real</div><div class="metric-sub">Predicted category for submitted text</div></div>
+</div>
+<section class="section" id="overview">
+<div class="sec-head"><div class="sec-title"><span class="num">01</span><h2>Introduction</h2></div><span class="tag">Project Overview</span></div>
+<p>Fake news is misleading or fabricated information presented as legitimate news. This project explores how machine learning and Natural Language Processing (NLP) can help classify news text into two broad categories: fake and real. The system is an educational prototype, not a definitive fact-checking service.</p>
+<div class="grid">
+<div class="info-card"><div class="info-icon">⌕</div><h3>Text Analysis</h3><p>Processes written news content to identify patterns in words and phrases.</p></div>
+<div class="info-card"><div class="info-icon">▦</div><h3>Machine Learning</h3><p>Learns patterns from examples that have already been labelled.</p></div>
+<div class="info-card"><div class="info-icon">✓</div><h3>Classification</h3><p>Produces a predicted fake-news or real-news category for the input.</p></div>
+</div>
+</section>
+<section class="section" id="aim">
+<div class="sec-head"><div class="sec-title"><span class="num">02</span><h2>Aim and Objectives</h2></div><span class="tag">Project Goals</span></div>
+<p><strong>Aim:</strong> To develop a machine-learning prototype that analyses news text and predicts whether it is likely to belong to a fake-news or real-news class.</p>
+<ul><li>Use a labelled dataset containing real and fake news examples.</li><li>Clean and prepare text for analysis.</li><li>Convert text into numerical features using TF-IDF.</li><li>Train a supervised classification model.</li><li>Evaluate performance and identify limitations.</li></ul>
+</section>
+<section class="section" id="method">
+<div class="sec-head"><div class="sec-title"><span class="num">03</span><h2>Methodology</h2></div><span class="tag">Development Process</span></div>
+<p>The project follows a typical text-classification workflow, from preparing labelled examples through to testing predictions.</p>
+<div class="steps">
+<div class="step"><span class="step-no">1</span><p><strong>Dataset preparation:</strong> Obtain labelled news articles and check for missing values, duplicates and class balance.</p></div>
+<div class="step"><span class="step-no">2</span><p><strong>Text preprocessing:</strong> Clean text by removing unnecessary elements and standardising its format.</p></div>
+<div class="step"><span class="step-no">3</span><p><strong>Feature extraction:</strong> Apply TF-IDF to represent words and phrases as numerical features.</p></div>
+<div class="step"><span class="step-no">4</span><p><strong>Model training:</strong> Train a supervised classifier, such as Logistic Regression, using labelled examples.</p></div>
+<div class="step"><span class="step-no">5</span><p><strong>Testing:</strong> Evaluate predictions on data not used to train the model.</p></div>
+</div>
+</section>
+<section class="section" id="tools">
+<div class="sec-head"><div class="sec-title"><span class="num">04</span><h2>Tools and Technologies</h2></div><span class="tag">Technology Stack</span></div>
+<p>The following tools support data preparation, model development and an optional web interface.</p>
+<div class="grid">
+<div class="info-card"><h3>Python</h3><p>Main programming language used to build the project.</p></div>
+<div class="info-card"><h3>pandas &amp; NumPy</h3><p>Data handling and numerical operations.</p></div>
+<div class="info-card"><h3>scikit-learn</h3><p>TF-IDF feature extraction, model training and evaluation.</p></div>
+<div class="info-card"><h3>Jupyter Notebook / VS Code</h3><p>Development, experimentation and testing environment.</p></div>
+<div class="info-card"><h3>Flask, HTML, CSS &amp; JavaScript</h3><p>Optional web interface for entering news text and displaying predictions.</p></div>
+</div>
+<div class="tech"><span class="chip">Python</span><span class="chip">NLP</span><span class="chip">TF-IDF</span><span class="chip">Logistic Regression</span><span class="chip">Flask</span><span class="chip">HTML &amp; CSS</span></div>
+</section>
+<section class="section" id="evaluation">
+<div class="sec-head"><div class="sec-title"><span class="num">05</span><h2>Evaluation</h2></div><span class="tag">Model Assessment</span></div>
+<p>The model should be assessed using a separate test dataset. Useful measures include accuracy, precision, recall, F1-score and a confusion matrix. Actual metric values should be added only after running the experiment on the final dataset.</p>
+<div class="note"><strong>Important:</strong> A fake/real prediction is a machine-learning estimate. Text classification alone cannot verify the facts, sources or evidence in a news article. Results should be checked against reliable sources.</div>
+</section>
+<section class="section" id="challenges">
+<div class="sec-head"><div class="sec-title"><span class="num">06</span><h2>Challenges and Limitations</h2></div><span class="tag">Considerations</span></div>
+<ul><li>Finding a reliable, balanced and correctly labelled dataset.</li><li>Avoiding duplicate or overlapping articles in training and test data.</li><li>Choosing text-cleaning steps without removing useful meaning.</li><li>The model may learn writing styles or dataset-specific patterns rather than factual truth.</li><li>Performance may change across topics, publishers, languages and time periods.</li></ul>
+</section>
+<section class="section" id="conclusion">
+<div class="sec-head"><div class="sec-title"><span class="num">07</span><h2>Conclusion and Future Improvements</h2></div><span class="tag">Project Outcome</span></div>
+<p>This project demonstrates a basic workflow for fake-news text classification using NLP, TF-IDF and supervised machine learning. It provides practical experience in preparing data, training a classifier and evaluating predictions. Future improvements could include comparing algorithms, using larger and more diverse datasets, adding explainability, and combining text analysis with evidence retrieval and source verification.</p>
+</section>
+<section class="section" id="reflection">
+<div class="sec-head"><div class="sec-title"><span class="num">08</span><h2>Personal Reflection</h2></div><span class="tag">Learning Experience</span></div>
+<p>The project helped develop an understanding of how machine learning can be applied to a real-world information problem. It highlighted the importance of data quality, preprocessing and fair evaluation, as well as the need to communicate the limitations of automated predictions.</p>
+</section>
+<section class="section" id="references">
+<div class="sec-head"><div class="sec-title"><span class="num">09</span><h2>References</h2></div><span class="tag">Further Reading</span></div>
+<ul><li>Pedregosa, F. et al. (2011). <em>Scikit-learn: Machine Learning in Python.</em> Journal of Machine Learning Research, 12, 2825–2830.</li><li>Manning, C. D., Raghavan, P. and Schütze, H. (2008). <em>Introduction to Information Retrieval.</em> Cambridge University Press.</li><li>Add the exact dataset source, version and licence used in the final implementation.</li></ul>
+</section>
+<footer class="footer">Fake News Detection Using Machine Learning · Personal Project Report · RAHUL MEGAVATH</footer>
+</main>
+<script>
+window.addEventListener('scroll',()=>{const d=document.documentElement;const max=d.scrollHeight-d.clientHeight;document.getElementById('progress').style.width=(max>0?(d.scrollTop/max)*100:0)+'%'});
+</script>
+</body></html>
+Displaying Fake_News_Detection_Report .html.
